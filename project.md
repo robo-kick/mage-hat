@@ -47,6 +47,7 @@ links:
 
 ## Next
 - Take the analytics skill's beacon 1.3.0 into `src/beacon.js` (it holds 1.1.0) and follow its clients.md Website section in `src/glue.js`: the endpoint list, `...campaignTags()` appended to `page_view` and `conversion`, and one `conversion` on load from an element with `data-conversion` (a form's thank-you page). Also lets `magehat check` accept `data-conversion` tokens like `data-track` (noted 2026-11-11)
+- A deploy check for indexability: before publishing, `magehat check` (or the deploy workflow) compares the new build's pages with the live ones and fails the deploy when a page gains `noindex`, loses its canonical or points it off-site, has a blank title or description or one identical across pages, loses schema types, or drops out of the sitemap, unless the commit marks the change as intended. Every site deploys unattended on push, so one template fault would reach all of them. Runs on each deploy, never as a scheduled monitor (filed 2026-11-26 from a review of an open-source seo-drift workflow; then one line in the `seo` skill names the check).
 
 ## Open questions
 - Scale, measured 2026-10-15: a full build is about 1.4 ms a page (20,000 stories in 28 s), so builds are not the ceiling. In order of arrival: Cloudflare's files per Worker version (20,000 on Workers Free, 100,000 on Paid) caps a site near 15,000 or 80,000 stories; past 50,000 URLs the single sitemap.xml needs a sitemap index and `indexnow` should submit only changed URLs. Nothing to do until a site nears 10,000 pages
