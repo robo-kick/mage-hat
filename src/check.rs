@@ -114,6 +114,13 @@ static OG_IMAGE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?is)<meta\s[^>]*property\s*=\s*["']og:image["'][^>]*content\s*=\s*["']([^"']*)["']"#).unwrap());
 
 /// Whether a rendered page carries <meta name="robots" content="noindex...">.
+/// The page's `<meta name="description">`, unescaped, when it has a non-empty one.
+pub fn meta_description(html: &str) -> Option<String> {
+    let d = DESCRIPTION.captures(html).or_else(|| DESCRIPTION2.captures(html))?;
+    let text = crate::htmltree::unescape(d[1].trim());
+    (!text.is_empty()).then_some(text)
+}
+
 pub fn is_noindex(html: &str) -> bool {
     ROBOTS
         .captures(html)

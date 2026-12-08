@@ -1338,7 +1338,11 @@ impl<'r> Builder<'r> {
         }
         if !self.r.outputs.contains_key("llms.txt") {
             let cfg = &self.r.cfg;
-            let description = cfg.extra.get("description").and_then(|v| v.as_str()).unwrap_or("");
+            // site.toml's description, else the home page's meta description: most sites never set
+            // the former, and an llms.txt with no summary tells an assistant nothing.
+            let home = self.r.outputs.get("index.html").and_then(|b| crate::check::meta_description(&String::from_utf8_lossy(b)));
+            let description = cfg.extra.get("description").and_then(|v| v.as_str()).map(str::to_string).or(home).unwrap_or_default();
+            let description = description.as_str();
             let feeds: Vec<(String, String)> = cfg
                 .collections
                 .iter()

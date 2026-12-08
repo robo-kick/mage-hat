@@ -96,6 +96,8 @@ fn scaffold_page_content() {
     assert!(index.contains("<x-card title=\"A second post\" url=\"/blog/second-post/\""));
     assert!(index.find("second-post").unwrap() < index.find("hello-world").unwrap(), "newest first");
     assert!(index.contains("<link rel=\"canonical\" href=\"https://example.com/\">"));
+    // site.toml has no description, so llms.txt takes the home page's
+    assert!(text(&r, "llms.txt").contains("> A site built with MageHat.\n"), "{}", text(&r, "llms.txt"));
     assert!(index.contains("/_mh/x-counter.") && index.contains(".js"));
     assert!(!text(&r, "about/index.html").contains("x-counter"), "assets only for components the page uses");
     let post = text(&r, "blog/hello-world/index.html");

@@ -470,7 +470,8 @@ allows everything, names the sitemaps and turns away the crawlers that only
 gather AI training data and send no readers (CCBot, Bytespider,
 meta-externalagent); search engines and the AI answer engines that link
 their sources stay allowed. llms.txt gives the site's name, `description`
-from site.toml, and links to the sitemap and the feeds.
+from site.toml (or, without one, the home page's meta description), and links
+to the sitemap and the feeds.
 
 ## IndexNow
 
