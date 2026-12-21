@@ -919,6 +919,9 @@ fn the_picture_wrapper_is_marked_and_layout_transparent() {
     let (name, css) = r.outputs.iter().find(|(k, _)| k.starts_with("_mh/components.") && k.ends_with(".css")).expect("the site stylesheet");
     let css = String::from_utf8_lossy(css);
     assert!(css.starts_with("picture[data-mh]{display:contents}"), "{css}");
+    // The <source> would otherwise take a grid or flex cell of its own once
+    // the wrapper is transparent, and the <img> would land in the next one.
+    assert!(css.contains("picture[data-mh]>source{display:none}"), "{css}");
     let about = text(&r, "about/index.html");
     assert!(about.contains("<picture data-mh>"), "{about}");
     assert!(about.contains(&format!("href=\"/{name}\"")), "the page links the stylesheet by its hashed name: {about}");

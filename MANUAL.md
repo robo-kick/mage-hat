@@ -347,8 +347,8 @@ already marks an image `fetchpriority="high"`, has chosen its hero, and
 nothing else is promoted. Give a hero a `width` near its displayed size, or every visitor
 downloads the full original. An `<img>` you put
 inside your own `<picture>` is left alone. The `<picture>` MageHat adds is
-`display: contents`, so the `<img>` stays the flex or grid item you laid
-out; style the `<img>`, never the wrapper. Every asset also gets a
+`display: contents` (its `<source>` hidden), so the `<img>` stays the
+flex or grid item you laid out, in the cell you meant; style the `<img>`, never the wrapper. Every asset also gets a
 content-hashed copy under `/_mh/a/` and references are rewritten to it; keep
 writing the plain path. Everything MageHat writes under `/_mh/` has a hashed
 name, so the build adds a rule to `_headers` that lets browsers keep it for

@@ -28,8 +28,11 @@ const COMPONENT_CSS: &str = "_mh/components.css";
 /// Rules the build itself needs, ahead of the component CSS in the same file.
 /// The <picture> MageHat wraps an <img> in (images.rs) must not become the
 /// flex or grid item in the author's place, the same reason component
-/// wrappers get display: contents.
-const BASE_CSS: &str = "picture[data-mh]{display:contents}";
+/// wrappers get display: contents. Its <source> must then be hidden too: no
+/// UA stylesheet hides <source>, so once the wrapper is transparent the empty
+/// <source> becomes an anonymous grid or flex item of its own and pushes the
+/// <img> into the next cell (seen on a two-column grid, 0.21.2).
+const BASE_CSS: &str = "picture[data-mh]{display:contents}picture[data-mh]>source{display:none}";
 
 #[derive(Debug, Clone)]
 pub struct BuiltPage {
